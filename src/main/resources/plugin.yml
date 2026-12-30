@@ -1,0 +1,24 @@
+name: Verdict
+version: '${version}'
+main: com.verdict.ac.VerdictPlugin
+api-version: '26.4'
+description: "Next-Generation Enterprise Anti-Cheat for PaperMC 26.4.1 — 66 checks across Combat, Movement, Player/World, Render Occlusion, and Packet Exploits with >150 Flag Perm-Ban."
+authors:
+  - Verdict Security Team
+load: POSTWORLD
+commands:
+  verdict:
+    description: "Verdict Anti-Cheat administration, live GUI inspector, alerts, and check management"
+    usage: "/verdict [gui|alerts|status|inspect|logs|checks|toggle|reset|testbot|reload]"
+    aliases: [vac, ac, anticheat]
+    permission: verdict.admin
+permissions:
+  verdict.admin:
+    description: "Full administrative access to Verdict Anti-Cheat commands and GUI"
+    default: op
+  verdict.alerts:
+    description: "Receive real-time Verdict Anti-Cheat violation alerts"
+    default: op
+  verdict.bypass:
+    description: "Bypass Verdict Anti-Cheat checks (disabled by default even for OPs unless explicitly granted)"
+    default: false

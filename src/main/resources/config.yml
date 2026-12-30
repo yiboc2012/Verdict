@@ -1,0 +1,155 @@
+# ==============================================================================
+# Verdict Anti-Cheat v2.0.0 — Enterprise Security Engine for PaperMC 26.4.1
+# Covers all 57 cheat modules across Combat, Movement, World, Render, & Exploits
+# ==============================================================================
+
+general:
+  enabled: true
+  exempt-creative-and-spectator: true
+  # Keep false so OPs testing cheats in Survival are still checked unless explicitly exempted
+  enable-bypass-permission: false
+  log-to-console: true
+  log-to-file: true
+  broadcast-alerts-to-ops: true
+  alert-cooldown-ms: 350
+
+punishment:
+  # Permanently bans a player once they are flagged MORE than max-flags times (i.e. > 150 flags -> flag #151)
+  perm-ban-enabled: true
+  max-flags: 150
+  warning-bossbar-enabled: true
+  warning-bossbar-start-flags: 50
+  ban-reason: "Verdict Anti-Cheat: Permanently banned for cheating (flagged more than 150 times)"
+  broadcast-ban-to-server: true
+
+mitigation:
+  rubberband-on-movement-violation: true
+  cancel-combat-on-violation: true
+  cancel-block-on-violation: true
+  cancel-inventory-on-violation: true
+  anti-ghost-block-enabled: true
+
+combat:
+  max-survival-reach: 3.15
+  max-creative-reach: 5.20
+  hitbox-expansion-tolerance: 0.13
+  max-cps: 19
+  min-attack-interval-ms: 22
+  max-attack-angle-degrees: 98.0
+  min-velocity-vertical-ratio: 0.62
+  min-velocity-horizontal-ratio: 0.48
+  min-totem-refill-ms: 60
+  min-armor-equip-interval-ms: 75
+  max-crystals-per-second: 14
+  min-anchor-sequence-ms: 65
+  antibot:
+    enabled: true
+    # Automatically deploys a 15-tick packet-only invisible decoy behind suspects in PvP
+    spawn-on-combat-suspicion: true
+    probe-duration-ticks: 16
+
+movement:
+  speed-tolerance: 0.065
+  fly-max-air-ticks: 7
+  fly-min-fall-speed: 0.028
+  max-upward-step: 0.62
+  max-jump-delta-y: 0.445
+  max-horizontal-teleport: 3.60
+  max-elytra-speed-no-boost: 1.98
+  max-elytra-speed-boosted: 3.65
+  max-boat-air-dy: 0.14
+  max-boat-speed: 2.25
+
+world:
+  timer-max-balance-ms: 260.0
+  timer-min-rate-ratio: 0.70
+  fastbreak-min-time-ratio: 0.82
+  max-places-per-second: 13
+  max-nuker-blocks-per-tick: 2
+  blink-silence-threshold-ms: 450
+  blink-burst-packets: 8
+  min-chest-steal-interval-ms: 52
+  min-respawn-delay-ms: 45
+  antixray:
+    enabled: true
+    obfuscate-buried-ores: true
+    decoy-ores-enabled: true
+    decoy-ore-density: 0.36
+    near-reveal-radius: 5
+    max-obfuscate-y: 64
+    chunk-scan-radius: 4
+    max-chunks-per-tick: 4
+    suspicious-ore-ratio-threshold: 0.32
+    reveal-radius: 2
+
+render:
+  # Server-side active countermeasures against client-side Render/Visual cheats
+  entity-occlusion-enabled: true
+  entity-occlusion-min-distance: 10.0
+  entity-sneak-occlusion-distance: 5.5
+  mask-entity-health-nametags: true
+  storage-esp-occlusion-enabled: true
+  storage-esp-min-distance: 9.0
+  weather-and-fog-visibility-clamp: true
+  storm-max-entity-distance: 36.0
+  thunder-max-entity-distance: 28.0
+  blindness-max-entity-distance: 6.5
+  darkness-max-entity-distance: 15.0
+  send-minimap-fairplay-codes: true
+  detect-fullbright-dark-mining: true
+  fullbright-dark-actions-threshold: 28
+
+exploit:
+  max-packets-per-second: 450
+  max-book-pages: 100
+  max-book-page-utf8-bytes: 1024
+  max-book-title-length: 32
+  block-hacked-client-brands-and-mods: true
+  # DonutSMP-style instant kick on join when Freecam, Meteor, Wurst, Xray, Baritone, Litematica Printer, etc. is detected
+  kick-on-banned-mod: true
+  kick-on-easyplace-printer: true
+  translation-key-probe-enabled: true
+  banned-mod-kick-message: "You are using a disallowed modification (%mod%). Please remove it to join."
+  banned-client-keywords:
+    - "meteor"
+    - "wurst"
+    - "liquidbounce"
+    - "aristois"
+    - "thunderhack"
+    - "bleachhack"
+    - "rusherhack"
+    - "doomsday"
+    - "boze"
+    - "future"
+    - "baritone"
+    - "xray"
+    - "freecam"
+    - "seedcracker"
+    - "chestesp"
+    - "autototem"
+    - "killaura"
+    - "autoclicker"
+    - "crystaloptimizer"
+    - "fullbright"
+    - "impact"
+    - "inertia"
+    - "kami"
+    - "phobos"
+    - "litematica-printer"
+    - "litematica_printer"
+    - "easyplace"
+    - "tweakeroo"
+
+chat:
+  # Anti-Chat Spam: limits players to 1 chat message every 3 seconds (3000ms)
+  anti-spam-enabled: true
+  cooldown-ms: 3000
+  flag-on-spam: false
+
+# Optional per-check overrides:
+# checks:
+#   combat.killaura:
+#     enabled: true
+#     threshold: 2.0
+#     mitigate: true
+checks: {}
