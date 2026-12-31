@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" alt="Verdict Anti-Cheat Icon" width="180" />
+</p>
+
 # Verdict Anti-Cheat v2.0.0 (PaperMC 26.4.1)
 
 **Verdict** is an enterprise-grade, **100% server-side** anti-cheat plugin engineered specifically for **PaperMC 26.4.1** (`api-version: '26.4'`, Java 25+). It combines a direct Netty `ChannelDuplexHandler` packet interceptor (inbound & outbound) with a lag-compensated physics engine, 24-tick historical bounding-box rewind, active server-side visual occlusion, and persistent **> 150 Flag Permanent-Ban** enforcement.
